@@ -1,0 +1,41 @@
+# 配置文件
+project:
+  name: "光-电双模态物体识别系统"
+  random_seed: 42
+  sequence_length: 1024
+
+data:
+  train_ratio: 0.7
+  val_ratio: 0.1
+  test_ratio: 0.2
+  object_classes:
+    - "Apple"
+    - "Orange"
+    - "Cup"
+    - "Bottle"
+    - "Sponge"
+
+preprocess:
+  fill_missing: true
+  remove_outliers: true
+  outlier_std_threshold: 3.0
+  smoothing: true
+  smoothing_window: 7
+  baseline_correction: true
+  normalization: "zscore"  # zscore, minmax, relative
+  resample_length: 1024
+
+model:
+  type: "bimodal_cnn"  # unimodal_electrical, unimodal_optical, bimodal_cnn
+  in_channels: 2
+  base_filters: 32
+  depth: 4
+  dropout: 0.3
+  kernel_sizes: [7, 15, 31]
+
+train:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 15
